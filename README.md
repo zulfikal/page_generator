@@ -27,7 +27,7 @@ Add this package to your `pubspec.yaml` under `dev_dependencies`:
 dev_dependencies:
   pages:
     git:
-      url: https://github.com/zulfikal/pages.git
+      url: https://github.com/zulfikal/page_generator.git
 ```
 
 Then run:
