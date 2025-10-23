@@ -19,7 +19,7 @@ A command-line tool for Flutter that automatically generates boilerplate code fo
 
 - Flutter SDK installed
 - A Flutter project using [GetX](https://pub.dev/packages/get) for state management
-- Your project should have a `BaseProvider` class
+- Run the init command first to set up the required project structure
 
 ### Installation
 
