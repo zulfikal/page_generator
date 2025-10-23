@@ -7,7 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is a Flutter/Dart CLI package that generates boilerplate code for Flutter pages using the GetX state management pattern. The package is designed to be used as a command-line tool to scaffold new pages in a Flutter project.
 
 **Package name**: `pages`
-**Executable name**: `create`
+**Executables**:
+- `init` - Initializes project structure
+- `create` - Generates new pages
 
 ## Architecture
 
@@ -37,12 +39,33 @@ When generating a page, files are created in `lib/pages/[optional_path]/[page_na
 
 ### Key Components
 
-- **[bin/create.dart](bin/create.dart)**: CLI entry point with argument parsing and validation
+- **[bin/init.dart](bin/init.dart)**: CLI entry point for project initialization
+- **[lib/project_initializer.dart](lib/project_initializer.dart)**: Creates initial project structure (cores/ and pages/ directories)
+- **[bin/create.dart](bin/create.dart)**: CLI entry point for page generation with argument parsing and validation
 - **[lib/page_generator.dart](lib/page_generator.dart)**: Core generator logic that creates the four file templates
 
 ## Common Commands
 
-### Running the CLI Tool
+### Initializing a New Project
+
+Before creating pages, initialize your project structure:
+
+```bash
+# Run from within a Flutter project that has this package as a dependency
+dart run pages:init
+
+# Or using Flutter pub
+flutter pub run pages:init
+```
+
+This creates:
+- `lib/cores/base.provider.dart` - Base API provider class extending GetX's GetConnect
+- `lib/cores/routes.dart` - GetX routes configuration file
+- `lib/pages/` - Empty directory for generated pages
+
+### Creating Pages
+
+After initialization, create pages using the create command:
 
 ```bash
 # Run from within a Flutter project that has this package as a dependency

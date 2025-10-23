@@ -4,8 +4,10 @@ A command-line tool for Flutter that automatically generates boilerplate code fo
 
 ## Features
 
+- **Project Initialization**: Set up the required project structure with a single command
 - **Rapid Page Generation**: Create a complete page structure with a single command
 - **GetX Pattern Support**: Automatically generates Provider, Controller, Binding, and Screen files
+- **Dynamic Package Names**: Automatically detects and uses your project's package name
 - **Nested Page Support**: Organize pages in folders with slash notation
 - **Clean Architecture**: Enforces separation of concerns with distinct layers
 - **Type-Safe**: Generated code is fully typed and ready to use
@@ -38,7 +40,36 @@ flutter pub get
 
 ## Usage
 
-### Basic Command
+### Step 1: Initialize Your Project
+
+**IMPORTANT**: Before creating pages, initialize your project structure first:
+
+```bash
+dart run pages:init
+```
+
+Or using Flutter pub:
+
+```bash
+flutter pub run pages:init
+```
+
+This command creates:
+- `lib/cores/base.provider.dart` - Base API provider class extending GetX's GetConnect
+- `lib/cores/routes.dart` - GetX routes configuration file
+- `lib/pages/` - Empty directory for your generated pages
+- `lib/main.dart` - Creates or updates your main.dart file with GetX configuration (uses your package name automatically)
+
+**Note**: This command should only be run **once** per project. If you try to run it again, you'll receive an error indicating that the project has already been initialized, along with a list of existing files/directories. If you need to reinitialize, manually remove the created files and directories first.
+
+**Warning**: If you have an existing `lib/main.dart` file, it will be overwritten with the GetX template. Make sure to back up any custom code before running this command.
+
+After initialization, you should:
+1. Update the base URL in `lib/cores/base.provider.dart`
+2. Configure the authorization token logic as needed
+3. Start creating pages!
+
+### Step 2: Create Pages
 
 Run the command from your Flutter project root:
 
@@ -106,7 +137,7 @@ Each command generates four files:
 #### 1. Provider (`*.provider.dart`)
 Handles data access and business logic:
 ```dart
-import 'package:scaffolding/cores/base.provider.dart';
+import 'package:your_package_name/cores/base.provider.dart';
 
 class LoginProvider extends BaseProvider {}
 ```
@@ -115,7 +146,7 @@ class LoginProvider extends BaseProvider {}
 Manages state and UI logic:
 ```dart
 import 'package:get/get.dart';
-import 'package:scaffolding/pages/login/login.provider.dart';
+import 'package:your_package_name/pages/login/login.provider.dart';
 
 class LoginController extends GetxController {
   final LoginProvider provider;
@@ -128,8 +159,8 @@ class LoginController extends GetxController {
 Handles dependency injection:
 ```dart
 import 'package:get/instance_manager.dart';
-import 'package:scaffolding/pages/login/login.controller.dart';
-import 'package:scaffolding/pages/login/login.provider.dart';
+import 'package:your_package_name/pages/login/login.controller.dart';
+import 'package:your_package_name/pages/login/login.provider.dart';
 
 class LoginBinding extends Bindings {
   @override
@@ -145,7 +176,7 @@ The UI widget:
 ```dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:scaffolding/pages/login/login.controller.dart';
+import 'package:your_package_name/pages/login/login.controller.dart';
 
 class LoginScreen extends GetView<LoginController> {
   const LoginScreen({super.key});
@@ -159,6 +190,8 @@ class LoginScreen extends GetView<LoginController> {
   }
 }
 ```
+
+**Note**: `your_package_name` is automatically replaced with your actual package name from `pubspec.yaml`.
 
 ### Integrating the Generated Page
 
@@ -222,18 +255,33 @@ Your Flutter project must have:
      get: ^4.6.5
    ```
 
-2. **BaseProvider Class**: Create at `lib/cores/base.provider.dart`
-   ```dart
-   class BaseProvider {}
-   ```
+2. **Initialize Project**: Run `dart run pages:init` to create the required structure
+   - This creates `lib/cores/base.provider.dart` (base API provider class)
+   - This creates `lib/cores/routes.dart` (routes configuration)
+   - This creates `lib/pages/` directory
+   - This creates/updates `lib/main.dart` with GetX configuration
 
-3. **Package Name**: The generator assumes your package is named `scaffolding`. If using a different name, you'll need to update the import statements in generated files.
+3. **Package Name**: The generator automatically detects your package name from `pubspec.yaml` and uses it in all generated imports.
 
 ## Command Options
 
-### Help
+### Init Command Help
 
-Display usage information:
+Display init command usage information:
+
+```bash
+dart run pages:init --help
+```
+
+or
+
+```bash
+dart run pages:init -h
+```
+
+### Create Command Help
+
+Display create command usage information:
 
 ```bash
 dart run pages:create --help
@@ -249,10 +297,23 @@ dart run pages:create -h
 
 The tool will display helpful error messages for common issues:
 
+### Init Command Errors
+
 - **Not in Flutter project**: Run from project root where `pubspec.yaml` exists
+- **Project already initialized**: The init command has already been run. You'll see which files/directories already exist:
+  - `lib/cores/`
+  - `lib/cores/base.provider.dart`
+  - `lib/cores/routes.dart`
+  - `lib/pages/`
+
+  To reinitialize, manually remove these files/directories first.
+
+### Create Command Errors
+
 - **Page already exists**: Cannot overwrite existing pages
 - **Invalid naming**: Use lowercase with underscores only
 - **Empty page name**: Page name cannot be empty
+- **Project not initialized**: You must run `dart run pages:init` first before creating pages
 
 ## Architecture Pattern
 
